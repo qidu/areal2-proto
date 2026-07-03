@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""areal — top-level CLI for the AReaL 2.0 hybrid prototype.
+
+Usage:
+    ./areal agent run --service default --num-pairs 2
+    ./areal agent ps --service default
+    ./areal agent stop --service default
+
+Mirrors real AReaL's ``areal agent ...`` subcommand surface.
+"""
+import sys
+from pathlib import Path
+
+_PKG_ROOT = Path(__file__).resolve().parent
+if str(_PKG_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PKG_ROOT))
+
+from cli.areal_cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())
